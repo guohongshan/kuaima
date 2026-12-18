@@ -1,0 +1,26 @@
+[project]
+name = "kuaima"
+version = "0.1.0"
+description = "快马打车撮合系统后端"
+readme = "README.md"
+authors = [
+    { name = "guohongshan", email = "guohongshan@qifeng.ai" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[project.scripts]
+kuaima = "app.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = "src"

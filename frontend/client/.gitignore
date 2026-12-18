@@ -1,0 +1,7 @@
+unpackage/
+.DS_Store
+.hbuilderx/
+.hbuilderv/
+
+# 微信开发者工具私有配置
+project.private.config.json

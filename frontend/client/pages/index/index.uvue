@@ -1,0 +1,57 @@
+<template>
+	<view>
+		<image class="logo" src="/static/logo.png"></image>
+		<text class="title">{{title}}</text>
+		<button class="ping-btn" @click="testPing">测试 /api/client/ping</button>
+		<text class="result">{{result}}</text>
+	</view>
+</template>
+
+<script setup>
+	const title = ref('Hello')
+	const result = ref('等待测试...')
+
+	const testPing = () => {
+		result.value = '请求中...'
+		uni.request({
+			url: 'http://localhost:8000/api/client/ping',
+			method: 'GET',
+			success: (res) => {
+				console.log('ping success:', res.statusCode, res.data)
+				result.value = `状态码: ${res.statusCode}\n数据: ${JSON.stringify(res.data)}`
+			},
+			fail: (err) => {
+				console.error('ping fail:', err)
+				result.value = `请求失败: ${err.errMsg}`
+			}
+		})
+	}
+
+	onLoad(() => {
+		testPing()
+	})
+</script>
+
+<style>
+	.logo {
+		height: 100px;
+		width: 100px;
+		margin: 100px auto 25px auto;
+	}
+
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+		text-align: center;
+	}
+
+	.ping-btn {
+		margin: 20px;
+	}
+
+	.result {
+		font-size: 14px;
+		color: #333;
+		text-align: center;
+	}
+</style>
